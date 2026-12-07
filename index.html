@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نموذج اختبار إلكتروني (Form) - التربية الإسلامية للصف الثاني عشر</title>
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+  }
+  body {
+    background-color: #f0ebf8;
+    margin: 0;
+    padding: 20px 12px 60px;
+    color: #202124;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .header-card {
+    background: #ffffff;
+    border-radius: 10px;
+    border-top: 10px solid #0f766e;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  .header-card h1 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    color: #0f766e;
+  }
+  .header-card p {
+    margin: 4px 0;
+    color: #5f6368;
+    font-size: 15px;
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #e0e0e0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f766e;
+  }
+  .meta-badge {
+    background: #e6f4f1;
+    padding: 5px 12px;
+    border-radius: 16px;
+  }
+  .student-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 20px 28px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  }
+  .student-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .input-group {
+    flex: 1 1 260px;
+  }
+  .input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+  .input-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+  }
+  .input-group input:focus {
+    border-color: #0f766e;
+    box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.15);
+  }
+  .question-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border-right: 5px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .question-card.correct {
+    border-right-color: #16a34a;
+    background-color: #f7fdf9;
+  }
+  .question-card.incorrect {
+    border-right-color: #dc2626;
+    background-color: #fef8f8;
+  }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .q-title {
+    font-size: 16.5px;
+    font-weight: 600;
+    color: #1f2937;
+  }
+  .q-num {
+    display: inline-block;
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-left: 8px;
+  }
+  .q-points {
+    font-size: 12.5px;
+    color: #6b7280;
+    white-space: nowrap;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .option-label {
+    display: flex;
+    align-items: center;
+    padding: 11px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15.5px;
+    transition: background-color 0.15s, border-color 0.15s;
+  }
+  .option-label:hover {
+    background-color: #f8fafc;
+    border-color: #99f6e4;
+  }
+  .option-label input[type="radio"] {
+    margin-left: 12px;
+    width: 18px;
+    height: 18px;
+    accent-color: #0f766e;
+    cursor: pointer;
+  }
+  .option-label.opt-correct {
+    background-color: #dcfce7;
+    border-color: #16a34a;
+    color: #14532d;
+    font-weight: 600;
+  }
+  .option-label.opt-wrong {
+    background-color: #fee2e2;
+    border-color: #dc2626;
+    color: #7f1d1d;
+  }
+  .feedback-text {
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    display: none;
+  }
+  .actions-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+  }
+  .btn {
+    padding: 12px 28px;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn:hover {
+    opacity: 0.92;
+  }
+  .btn-submit {
+    background-color: #0f766e;
+    color: #ffffff;
+  }
+  .btn-reset {
+    background-color: #ffffff;
+    color: #0f766e;
+    border: 1px solid #0f766e;
+  }
+  .result-banner {
+    display: none;
+    background: #ffffff;
+    border-radius: 10px;
+    border-top: 8px solid #0f766e;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .result-banner h2 {
+    margin: 0 0 10px;
+    color: #0f766e;
+    font-size: 22px;
+  }
+  .score-box {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    margin: 8px 0;
+  }
+  .progress-bar-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #ffffff;
+    padding: 10px 18px;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f766e;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="progress-bar-wrap">
+    <span>التربية الإسلامية - الصف الثاني عشر (الفصل الأول)</span>
+    <span id="answeredCounter">تمت الإجابة على: 0 / 50</span>
+  </div>
+
+  <div id="resultBanner" class="result-banner">
+    <h2>نتيجة الاختبار الإلكتروني</h2>
+    <p id="studentDisplay" style="font-weight:600; margin:4px 0;"></p>
+    <div class="score-box" id="scoreDisplay"></div>
+    <p id="gradeFeedback" style="color:#4b5563; margin:6px 0 0;"></p>
+  </div>
+
+  <div class="header-card">
+    <h1>اختبار نهاية الفصل الدراسي الأول (نموذج Form تفاعلي)</h1>
+    <p>مادة التربية الإسلامية - الصف الثاني عشر | العام الدراسي 2026 - 2027</p>
+    <p>يشمل جميع الدروس ونواتج التعلم السبعة والعشرين الواردة في الهيكل الوزاري المعتمد.</p>
+    <div class="meta-bar">
+      <span class="meta-badge">عدد الأسئلة: 50 سؤالاً</span>
+      <span class="meta-badge">الدرجة الكلية: 100 درجة (درجتان لكل سؤال)</span>
+      <span class="meta-badge">التصحيح: تلقائي فوري</span>
+    </div>
+  </div>
+
+  <div class="student-card">
+    <div class="student-grid">
+      <div class="input-group">
+        <label for="studentName">اسم الطالب / الطالبة:</label>
+        <input type="text" id="studentName" placeholder="أدخل اسمك الثلاثي هنا...">
+      </div>
+      <div class="input-group">
+        <label for="studentClass">الصف والشعبة:</label>
+        <input type="text" id="studentClass" placeholder="مثال: الثاني عشر / 1">
+      </div>
+    </div>
+  </div>
+
+  <form id="quizForm">
+    <div id="questionsContainer"></div>
+
+    <div class="actions-bar">
+      <button type="button" class="btn btn-submit" onclick="gradeQuiz()">إرسال الإجابات وعرض النتيجة</button>
+      <button type="button" class="btn btn-reset" onclick="resetQuiz()">إعادة تعيين النموذج</button>
+    </div>
+  </form>
+</div>
+
+<script>
+const questions = [{"q": "ما اللفظ القرآني الذي ورد بمعنى (جماعة) في قوله تعالى: ﴿وَلْيَشْهَدْ عَذَابَهُمَا طَائِفَةٌ مِّنَ الْمُؤْمِنِينَ﴾ [النور: 2]؟", "options": ["طَائِفَةٌ", "عَذَابَهُمَا", "رَأْفَةٌ", "جَلْدَةٍ"], "answer": 0}, {"q": "ما حكم الراء في قوله تعالى: ﴿بِأَرْبَعَةِ﴾ في سورة النور؟", "options": ["الترقيق؛ لأنها ساكنة وما قبلها مكسور", "التفخيم؛ لأنها ساكنة وما قبلها مفتوح", "التفخيم؛ لأنها مضمومة", "جواز الوجهين؛ لأنها متطرفة"], "answer": 1}, {"q": "ما الرابط بين تطبيق حدّ الزنا وشهود طائفة من المؤمنين له في قوله تعالى: ﴿وَلْيَشْهَدْ عَذَابَهُمَا طَائِفَةٌ مِّنَ الْمُؤْمِنِينَ﴾؟", "options": ["تحقيق الردع العام وزجر النفوس عن الوقوع في الفاحشة", "التشهير الدائم بالناس وإغلاق باب التوبة أمامهم", "إعفاء القاضي من إثبات الجريمة بالبينات", "تخفيف العقوبة المقررة على مرتكب الجريمة"], "answer": 0}, {"q": "ما الحكمة الرئيسة من تشريع اللعان بين الزوجين في سورة النور؟", "options": ["صيانة الأعراض ودفع حدّ القذف عن الزوج ودرء حدّ الزنا عن الزوجة عند تعذّر الشهود", "تسهيل إجراءات الطلاق دون الحاجة إلى قاضٍ", "إثبات النسب للزوج مع استمرار الحياة الزوجية", "إلزام الزوج بدفع تعويض مالي للزوجة"], "answer": 0}, {"q": "ما المقصود بالرأفة المنهي عنها في قوله تعالى: ﴿وَلَا تَأْخُذْكُم بِهِمَا رَأْفَةٌ فِي دِينِ اللَّهِ﴾؟", "options": ["الشفقة التي تحمل على تعطيل الحد الشرعي أو تخفيفه", "الرحمة بالضعفاء والفقراء في المعاملات اليومية", "العفو عند المقدرة في الحقوق المالية الخاصة", "الرفق بالحيوان والإحسان إليه"], "answer": 0}, {"q": "كم عدد الشهادات التي يحلفها الزوج في اللعان قبل شهادة اللعنة الخامسة؟", "options": ["أربع شهادات بالله إنه لمن الصادقين", "ثلاث شهادات بالله إنه لمن الصادقين", "خمس شهادات بالله إنه لمن الصادقين", "شهادتان بالله إنه لمن الصادقين"], "answer": 0}, {"q": "ما الأثر الاجتماعي الخطير المترتب على انتشار جريمة الزنا في المجتمع؟", "options": ["اختلاط الأنساب وتفكك الأسرة وضياع الحقوق", "زيادة الترابط الاجتماعي بين أفراد المجتمع", "انتشار روح التكافل والتعاون الخيري", "تعزيز الثقة المتبادلة بين أفراد الأسرة"], "answer": 0}, {"q": "ما المصطلح الذي يشير إليه التعريف التالي: (بيان معاني القرآن الكريم واستخراج أحكامه وحكمه)؟", "options": ["علم التفسير", "علم القراءات", "علم أسباب النزول", "علم الناسخ والمنسوخ"], "answer": 0}, {"q": "ما المنهج التفسيري الذي يعتمد على تفسير القرآن بالقرآن، أو بالسنة النبوية، أو بأقوال الصحابة والتابعين؟", "options": ["التفسير بالمأثور", "التفسير بالرأي", "التفسير الإشاري", "التفسير العلمي"], "answer": 0}, {"q": "ما نوع التفسير الذي يهتم بالصور الأدبية والبلاغية وأسرار النظم البياني في القرآن الكريم؟", "options": ["التفسير البياني (الأدبي)", "التفسير الفقهي", "التفسير الموضوعي", "التفسير التحليلي"], "answer": 0}, {"q": "إذا أراد باحث جمع الآيات القرآنية المتعلقة بقضية (الأسرة) في القرآن كله لدراستها واستنباط أحكامها، فما المنهج المناسب؟", "options": ["التفسير الموضوعي", "التفسير الإجمالي", "التفسير بالمأثور", "التفسير الفقهي"], "answer": 0}, {"q": "ما الفرق الجوهري بين التفسير التحليلي والتفسير الإجمالي؟", "options": ["التحليلي يبين معاني الآيات مفردةً مفردة مع إعرابها وبلاغتها، أما الإجمالي فيعرض المعنى العام للآيات بإيجاز", "التحليلي يقتصر على آيات الأحكام، أما الإجمالي فيقتصر على القصص", "التحليلي يجمع آيات الموضوع الواحد، أما الإجمالي فيفسر القرآن باللغة فقط", "لا يوجد فرق بين المنهجين في طريقة العرض"], "answer": 0}, {"q": "أيٌّ مما يلي يُعدّ من شروط قبول التفسير بالرأي المحمود؟", "options": ["موافقته لقواعد اللغة العربية وأصول الشريعة الإسلامية", "الاعتماد على الهوى الشخصي دون ضوابط علمية", "مخالفة ما ثبت عن النبي ﷺ والصحابة الكرام", "إهمال السياق القرآني وأسباب النزول"], "answer": 0}, {"q": "ما المصطلح الذي يعني: (ترك الوسط ولزوم الطرف غلواً أو تفريطاً)؟", "options": ["التطرف", "الوسطية", "الاجتهاد", "الورع"], "answer": 0}, {"q": "أيٌّ مما يلي يُعدّ من أبرز الأسباب الفكرية المؤدية إلى التطرف؟", "options": ["الجهل بمقاصد الشريعة والفهم السطحي للنصوص الشرعية", "طلب العلم الشرعي على أيدي العلماء المعتبرين", "الحوار الهادئ واحترام التنوع الفكري", "الالتزام بمنهج الوسطية والاعتدال"], "answer": 0}, {"q": "ما مظهر التطرف في قول شخص: (يكفي صفاء القلب وهو الدين كله، ولا حاجة لأداء الصلاة والصيام)؟", "options": ["التفريط والتساهل في أداء الفرائض الشرعية", "الغلو والتشدد في العبادات", "الاعتدال والتوازن بين الروح والجسد", "الاجتهاد الفقهي المعتبر"], "answer": 0}, {"q": "ما مظهر التطرف في موقف من يحرّم على الناس المباحات الطيبة التي أحلّها الله بدعوى الزهد؟", "options": ["الغلو والتشدد ومجاوزة الحد المشروع", "التفريط والتهاون في الدين", "الالتزام بالسنة النبوية", "الورع المحمود شرعاً"], "answer": 0}, {"q": "ما أخطر الآثار المترتبة على انتشار التطرف في المجتمع؟", "options": ["تهديد الأمن المجتمعي ونشر الكراهية وتقويض الاستقرار", "تعزيز التسامح والتعايش السلمي بين الأفراد", "تنمية الاقتصاد الوطني وزيادة الإنتاج", "تقوية الروابط الأسرية والاجتماعية"], "answer": 0}, {"q": "كيف عالج الإسلام ظاهرة التطرف في النصوص الشرعية؟", "options": ["بترسيخ مبدأ الوسطية واليسر ورفع الحرج عن المكلفين", "بإلزام الناس بأشقّ الأعمال في العبادات", "بمنع التفكير والتدبر في النصوص الشرعية", "بإهمال الحوار مع المخالفين"], "answer": 0}, {"q": "ما نوع الفراق الذي يقع بحكم القاضي بناءً على طلب الزوجة لرفع الضرر عنها أو لغياب الزوج؟", "options": ["التفريق بأمر القاضي", "الطلاق السني", "الظهار", "الإيلاء"], "answer": 0}, {"q": "ما أدب الطلاق المستفاد من قول النبي ﷺ لعمر بن الخطاب رضي الله عنه: «مُرْهُ فَلْيُرَاجِعْهَا، ثُمَّ لِيُمْسِكْهَا حَتَّى تَطْهُرَ، ثُمَّ تَحِيضَ، ثُمَّ تَطْهُرَ...» رواه مسلم؟", "options": ["تحريم الطلاق في فترة الحيض ووجوب إيقاعه في طهر لم يجامعها فيه", "جواز إيقاع الطلاق ثلاثاً بلفظ واحد في مجلس واحد", "استحباب الطلاق أثناء الغضب الشديد", "عدم جواز مراجعة الزوجة بعد الطلقة الأولى"], "answer": 0}, {"q": "ما الحكمة من مشروعية الخلع في الشريعة الإسلامية؟", "options": ["تمكين الزوجة من إنهاء الحياة الزوجية بعوض تبذله إذا كرهت العشرة وخشيت ألا تقيم حدود الله", "حرمان الزوجة من جميع حقوقها المالية دون سبب", "إجبار الزوج على البقاء في علاقة زوجية متوترة", "إلغاء فترة العدة عن المرأة المطلقة"], "answer": 0}, {"q": "ما الحكمة العامة من مشروعية الفراق بين الزوجين في الإسلام عند استحالة العشرة؟", "options": ["دفع الضرر عن الطرفين وإتاحة الفرصة لكل منهما لبدء حياة مستقرة جديدة", "هدم كيان الأسرة وتشجيع التفكك الاجتماعي", "معاقبة أحد الزوجين وحرمانه من الاستقرار", "التهرب من المسؤوليات الأسرية والتربوية"], "answer": 0}, {"q": "أين تقضي المرأة المعتدة من طلاق رجعي فترة عدتها وفق الآداب الإسلامية؟", "options": ["في بيت الزوجية؛ لعل الله يحدث بعد ذلك أمراً وييسر الصلح", "في بيت أهلها بعيداً عن الزوج", "في السفر خارج البلاد", "لا عدة على المرأة المطلقة طلاقاً رجعياً"], "answer": 0}, {"q": "ما المقصود بالطلاق الرجعي؟", "options": ["الطلاق الذي يملك فيه الزوج إعادة زوجته إلى عصمته ما دامت في العدة دون عقد ومهر جديدين", "الطلاق الذي لا تحل له بعده حتى تنكح زوجاً غيره", "الفراق الذي يقع مقابل عوض مالي تدفعه الزوجة", "الطلاق الذي يقع قبل الدخول بالزوجة"], "answer": 0}, {"q": "أيٌّ مما يلي يدل على حرص الرسول ﷺ على تقوية بناء الأسرة وتماسك المجتمع منذ قدومه المدينة؟", "options": ["المؤاخاة بين المهاجرين والأنصار وبناء المسجد ليكون مركزاً للتآلف", "عزل المهاجرين في أحياء مستقلة عن الأنصار", "إلغاء حقوق الجار والاقتصار على صلة الرحم", "قصر المساعدة الاجتماعية على الأغنياء فقط"], "answer": 0}, {"q": "ما الاستراتيجية الاجتماعية التي يؤكدها حديث: «كان رسول الله ﷺ يأتي ضعفاء المسلمين، ويزورهم، ويعود مرضاهم، ويشهد جنائزهم»؟", "options": ["التواصل الإنساني المباشر وجبر الخواطر وتعزيز التكافل الاجتماعي", "الاهتمام بالشؤون السياسية والعسكرية فقط", "الانعزال عن الناس للتفرغ للعبادة الفردية", "الاقتصار على تقديم المساعدات المالية دون الزيارة"], "answer": 0}, {"q": "بمَ يتصف المجتمع الذي يبادر أهله إلى الخدمة التطوعية والمشاركة المجتمعية؟", "options": ["بالتماسك والتعاضد وارتفاع مستوى السلم المجتمعي والتطور الحضاري", "بالاتكالية وضعف الانتماء الوطني", "بزيادة النزاعات الفردية والأنانية", "بتراجع المؤسسات الخيرية والتنموية"], "answer": 0}, {"q": "ما أثر السلم المجتمعي في تطور الدولة المسلمة واستقرارها؟", "options": ["توفير البيئة الآمنة للإبداع والبناء والتنمية المستدامة", "توقف عجلة الإنتاج العلمي والاقتصادي", "انشغال الأفراد بالخصومات الداخلية", "ضعف التلاحم بين القيادة والمجتمع"], "answer": 0}, {"q": "كيف حرص النبي ﷺ على ترسيخ قيمة التراحم داخل الأسرة؟", "options": ["بالمشاركة في شؤون البيت وملاطفة الأهل والعدل بينهم", "بالانشغال الكامل عن شؤون الأسرة", "بالشدة والقسوة في التعامل مع الأطفال", "بمنع التشاور داخل الأسرة"], "answer": 0}, {"q": "ما المقصود بالتكافل الاجتماعي في السنة النبوية؟", "options": ["تعاون أفراد المجتمع وتضامنهم في رعاية مصالحهم وسد حاجات الضعفاء", "اعتماد كل فرد على نفسه دون مساعدة الآخرين", "حصر العطاء في الأقارب فقط", "تقديم الصدقات في المناسبات السنوية فقط"], "answer": 0}, {"q": "ما معنى كلمة (يَأْتَلِ) في قوله تعالى: ﴿وَلَا يَأْتَلِ أُولُو الْفَضْلِ مِنكُمْ وَالسَّعَةِ أَن يُؤْتُوا أُولِي الْقُرْبَىٰ﴾ [النور: 22]؟", "options": ["لا يحلف ولا يمتنع", "لا يتأخر عن الصلاة", "لا يسافر في طلب الرزق", "لا يتصدق على الفقراء"], "answer": 0}, {"q": "ما خطوة الشيطان التي حذّر منها القرآن في قوله تعالى: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَتَّبِعُوا خُطُوَاتِ الشَّيْطَانِ﴾ [النور: 21] في سياق حادثة الإفك؟", "options": ["تلقّي الشائعات وتصديقها وترديدها دون تثبّت أو بينة", "التحقق من الأخبار قبل نشرها", "إحسان الظن بالمؤمنين والمؤمنات", "الستر على المسلمين وكفّ اللسان"], "answer": 0}, {"q": "أيٌّ مما يلي يُعدّ من فوائد التحلي بمكارم الأخلاق وحسن الظن في ضوء آيات سورة النور؟", "options": ["حفظ أعراض الناس وصيانة المجتمع من الفتن والانقسام", "انتشار الريبة والشك بين أفراد المجتمع", "تشجيع تتبع عورات الآخرين", "إضعاف الروابط الإيمانية بين المؤمنين"], "answer": 0}, {"q": "ما الأثر السلبي لنشر شائعة كاذبة عن أحد الطلاب في البيئة المدرسية؟", "options": ["إيذاء الطالب نفسياً وتشويه سمعته وإثارة البلبلة والعداوة بين الطلاب", "تعزيز روح التعاون والاحترام بين الزملاء", "تحسين المستوى التحصيلي للطلاب", "تقوية الثقة بين الطلاب وإدارة المدرسة"], "answer": 0}, {"q": "فيمن نزلت آية: ﴿وَلَا يَأْتَلِ أُولُو الْفَضْلِ مِنكُمْ وَالسَّعَةِ﴾ حين حلف ألا ينفق على قريبه مسطح بن أثاثة؟", "options": ["أبي بكر الصديق رضي الله عنه", "عمر بن الخطاب رضي الله عنه", "عثمان بن عفان رضي الله عنه", "علي بن أبي طالب رضي الله عنه"], "answer": 0}, {"q": "ما المنهج القرآني الصحيح عند سماع خبر يمسّ سمعة إنسان بريء؟", "options": ["تقديم حسن الظن وطلب البينة الواضحة وعدم الخوض في الباطل", "المسارعة في مشاركة الخبر عبر وسائل التواصل", "الحكم على الشخص بناءً على الظن والتخمين", "السخرية والاستهزاء بصاحب الخبر"], "answer": 0}, {"q": "ما المصطلح الذي يدل عليه التعريف التالي: (السنن الإلهية الثابتة في الكون والحياة التي لا اختيار للإنسان فيها)؟", "options": ["السنن الكونية القدرية", "السنن الشرطية (الاجتماعية)", "الأحكام التكليفية", "العادات العرفية"], "answer": 0}, {"q": "ما المقصود بالسنن الشرطية في القرآن الكريم؟", "options": ["السنن التي ربط الله فيها النتائج بالأسباب واختيارات الإنسان وأفعاله", "القوانين الفيزيائية لحركة الكواكب والنجوم فقط", "الأحكام الفقهية الخاصة بالعبادات", "المعجزات الخارقة للعادة التي يؤيد الله بها الأنبياء"], "answer": 0}, {"q": "ما الخاصية الدالة على تكرر السنن الربانية وعدم تخلفها متى توفرت أسبابها؟", "options": ["الاطّراد والثبات", "التغيّر والاضطراب", "العشوائية والمصادفة", "الخصوصية بفئة دون أخرى"], "answer": 0}, {"q": "لماذا يُعدّ فهم السنن الربانية ضرورة للفرد والمجتمع؟", "options": ["لأنها تهدي الإنسان إلى الأخذ بأسباب النجاح والنهضة وتجنب أسباب الهلاك", "لأنها تعفي الإنسان من العمل وبذل الجهد", "لأنها تقتصر على معرفة أخبار الأمم السابقة دون عبرة", "لأنها تلغي دور الإرادة الإنسانية في التغيير"], "answer": 0}, {"q": "أيٌّ من الآيات التالية يشير إلى سنة شرطية ربطت تغيير حال المجتمع بتغيير ما في النفوس؟", "options": ["﴿إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ﴾", "﴿وَالشَّمْسُ تَجْرِي لِمُسْتَقَرٍّ لَّهَا﴾", "﴿وَهُوَ الَّذِي خَلَقَ اللَّيْلَ وَالنَّهَارَ﴾", "﴿كُلُّ نَفْسٍ ذَائِقَةُ الْمَوْتِ﴾"], "answer": 0}, {"q": "ما معنى خاصية (العموم والشمول) في السنن الربانية؟", "options": ["أنها تسري على جميع البشر والأمم دون محاباة لأحد", "أنها تنطبق على عصر دون عصر", "أنها خاصة بالمسلمين دون غيرهم", "أنها تتغير بتغير الأماكن والبلدان"], "answer": 0}, {"q": "ما نوع المسؤولية الذي يدل عليه قوله تعالى: ﴿يَا بُنَيَّ إِنَّهَا إِن تَكُ مِثْقَالَ حَبَّةٍ مِّنْ خَرْدَلٍ فَتَكُن فِي صَخْرَةٍ أَوْ فِي السَّمَاوَاتِ أَوْ فِي الْأَرْضِ يَأْتِ بِهَا اللَّهُ﴾ [لقمان: 16]؟", "options": ["المسؤولية الفردية ومحاسبة كل إنسان عن عمله", "المسؤولية الجماعية للدولة فقط", "إعفاء الفرد من المحاسبة في الأعمال الصغيرة", "المسؤولية المالية المشتركة"], "answer": 0}, {"q": "ما مجال المسؤولية الفردية الذي يؤكده قول النبي ﷺ: «إن الله يحب إذا عمل أحدكم عملاً أن يتقنه»؟", "options": ["المسؤولية المهنية والوظيفية وإتقان العمل", "المسؤولية الأسرية في تربية الأبناء فقط", "المسؤولية البيئية في الحفاظ على الموارد", "المسؤولية الصحية في الوقاية من الأمراض"], "answer": 0}, {"q": "كيف تفرّق بين الفروض العينية والفروض الكفائية في إطار المسؤولية الفردية والجماعية؟", "options": ["الفرض العيني يطالب به كل مكلف بعينه كالصلاة، أما الفرض الكفائي فإذا قام به البعض سقط الإثم عن الباقين كالطب والتعليم", "الفرض العيني خاص بالحكام، أما الفرض الكفائي فخاص بعامة الناس", "الفرض العيني مستحب غير واجب، أما الفرض الكفائي فواجب على الجميع", "لا فرق بين الفروض العينية والفروض الكفائية في الحكم الشرعي"], "answer": 0}, {"q": "ما العلاقة بين المسؤولية الفردية والمسؤولية الجماعية في الإسلام؟", "options": ["علاقة تكاملية؛ فصلاح المجتمع وثمرات المسؤولية الجماعية تبدأ من التزام كل فرد بمسؤوليته", "علاقة تعارض؛ فالمسؤولية الجماعية تلغي مسؤولية الفرد", "علاقة انفصال؛ فلا تأثير لعمل الفرد في استقرار المجتمع", "المسؤولية الجماعية تغني عن محاسبة الفرد يوم القيامة"], "answer": 0}, {"q": "أيٌّ مما يلي يُعدّ مثالاً على المسؤولية الجماعية تجاه البيئة والمرافق العامة؟", "options": ["تعاون أفراد المجتمع في الحفاظ على نظافة الحدائق وترشيد استهلاك المياه والطاقة", "إلقاء المخلفات في الأماكن العامة اعتماداً على عمال النظافة", "الإسراف في استخدام الموارد الطبيعية بحجة وفرتها", "إهمال صيانة الممتلكات العامة"], "answer": 0}, {"q": "ما القاعدة القرآنية التي تقرر مبدأ المسؤولية الفردية في الجزاء والحساب؟", "options": ["﴿وَلَا تَزِرُ وَازِرَةٌ وِزْرَ أُخْرَىٰ﴾", "﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَىٰ﴾", "﴿وَأَمْرُهُمْ شُورَىٰ بَيْنَهُمْ﴾", "﴿إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ﴾"], "answer": 0}, {"q": "لماذا يُعدّ طلب العلم في التخصصات الحيوية كالطب والهندسة من فروض الكفاية؟", "options": ["لأن الأمة تحتاج إليها لإعمار الأرض وحفظ مصالح الناس وسد حاجاتهم", "لأنها تخصصات ترفيهية لا علاقة لها بحياة الناس", "لأن الإسلام يقتصر في طلب العلم على العلوم الشرعية فقط", "لأنها محرمة إلا على فئة محددة"], "answer": 0}];
+let renderedQuestions = [];
+
+function shuffleOptions(qObj) {
+  const indexed = qObj.options.map((text, idx) => ({
+    text: text,
+    isCorrect: idx === qObj.answer
+  }));
+  for (let i = indexed.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+  }
+  return {
+    q: qObj.q,
+    options: indexed
+  };
+}
+
+function renderQuiz() {
+  const container = document.getElementById('questionsContainer');
+  container.innerHTML = '';
+  renderedQuestions = questions.map(shuffleOptions);
+
+  renderedQuestions.forEach((item, qIndex) => {
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = 'qcard-' + qIndex;
+
+    let optionsHtml = '';
+    item.options.forEach((opt, oIndex) => {
+      optionsHtml += `
+        <label class="option-label" id="optlabel-${qIndex}-${oIndex}">
+          <input type="radio" name="q_${qIndex}" value="${oIndex}" onchange="updateCounter()">
+          <span>${opt.text}</span>
+        </label>
+      `;
+    });
+
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-title"><span class="q-num">${qIndex + 1}</span>${item.q}</div>
+        <div class="q-points">2 درجة</div>
+      </div>
+      <div class="options-list">${optionsHtml}</div>
+      <div class="feedback-text" id="feedback-${qIndex}"></div>
+    `;
+    container.appendChild(card);
+  });
+  updateCounter();
+}
+
+function updateCounter() {
+  let answered = 0;
+  for (let i = 0; i < renderedQuestions.length; i++) {
+    const selected = document.querySelector(`input[name="q_${i}"]:checked`);
+    if (selected) answered++;
+  }
+  document.getElementById('answeredCounter').textContent = `تمت الإجابة على: ${answered} / ${renderedQuestions.length}`;
+}
+
+function gradeQuiz() {
+  let correctCount = 0;
+  let unanswered = 0;
+
+  renderedQuestions.forEach((item, qIndex) => {
+    const selected = document.querySelector(`input[name="q_${qIndex}"]:checked`);
+    if (!selected) unanswered++;
+  });
+
+  if (unanswered > 0) {
+    const proceed = confirm(`لم تجب عن ${unanswered} سؤالاً. هل تريد إرسال الاختبار وعرض النتيجة على أي حال؟`);
+    if (!proceed) return;
+  }
+
+  renderedQuestions.forEach((item, qIndex) => {
+    const card = document.getElementById('qcard-' + qIndex);
+    const feedback = document.getElementById('feedback-' + qIndex);
+    const selected = document.querySelector(`input[name="q_${qIndex}"]:checked`);
+
+    card.classList.remove('correct', 'incorrect');
+    item.options.forEach((_, oIndex) => {
+      const lbl = document.getElementById(`optlabel-${qIndex}-${oIndex}`);
+      lbl.classList.remove('opt-correct', 'opt-wrong');
+    });
+
+    const correctIndex = item.options.findIndex(o => o.isCorrect);
+    const correctLabel = document.getElementById(`optlabel-${qIndex}-${correctIndex}`);
+
+    if (selected && parseInt(selected.value) === correctIndex) {
+      correctCount++;
+      card.classList.add('correct');
+      correctLabel.classList.add('opt-correct');
+      feedback.style.display = 'block';
+      feedback.style.color = '#15803d';
+      feedback.textContent = '✓ إجابة صحيحة (2 / 2)';
+    } else {
+      card.classList.add('incorrect');
+      correctLabel.classList.add('opt-correct');
+      if (selected) {
+        const wrongLabel = document.getElementById(`optlabel-${qIndex}-${selected.value}`);
+        wrongLabel.classList.add('opt-wrong');
+      }
+      feedback.style.display = 'block';
+      feedback.style.color = '#b91c1c';
+      feedback.textContent = `✗ إجابة غير صحيحة — الإجابة الصحيحة: ${item.options[correctIndex].text}`;
+    }
+  });
+
+  const totalScore = correctCount * 2;
+  const percentage = Math.round((correctCount / renderedQuestions.length) * 100);
+  const nameVal = document.getElementById('studentName').value.trim();
+  const classVal = document.getElementById('studentClass').value.trim();
+
+  const banner = document.getElementById('resultBanner');
+  banner.style.display = 'block';
+
+  document.getElementById('studentDisplay').textContent = nameVal
+    ? `الطالب: ${nameVal} ${classVal ? ' | الصف: ' + classVal : ''}`
+    : 'نتيجة المحاولة التدريبية';
+
+  document.getElementById('scoreDisplay').textContent =
+    `الدرجة النهائية: ${totalScore} من 100 (${correctCount} إجابة صحيحة من 50 — النسبة: ${percentage}%)`;
+
+  let msg = '';
+  if (percentage >= 90) msg = 'ممتاز! إتقان متميز لجميع دروس ونواتج تعلم الهيكل الوزاري.';
+  else if (percentage >= 80) msg = 'جيد جداً! أداء رائع، راجع الأسئلة المظللة بالأحمر لتعزيز إتقانك.';
+  else if (percentage >= 60) msg = 'جيد، يُنصح بمراجعة الدروس التي أخطأت في أسئلتها وإعادة المحاولة.';
+  else msg = 'تحتاج إلى مزيد من المراجعة لدروس الهيكل الوزاري، ثم أعد المحاولة.';
+
+  document.getElementById('gradeFeedback').textContent = msg;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetQuiz() {
+  document.getElementById('resultBanner').style.display = 'none';
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
